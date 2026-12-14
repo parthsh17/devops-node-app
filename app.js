@@ -36,7 +36,7 @@ app.get("/", async (req, res) => {
                     font-family:Arial;
                     padding:50px">
 
-                    <h1>DevOps Node.js Application</h1>
+                    <h1>Welcome to My DevOps Project</h1>
 
                     <h2>MongoDB Connected Successfully</h2>
 
