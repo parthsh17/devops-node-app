@@ -1,0 +1,50 @@
+services:
+  app:
+    build: .
+    image: parthsh17/devops-node-app:v1
+    container_name: node-app
+
+    ports:
+      - "3000:3000"
+
+    environment:
+      PORT: 3000
+      MONGO_URL: mongodb://mongo:27017
+
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+    networks:
+      - app-network
+
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    container_name: mongodb
+
+    volumes:
+      - mongo-data:/data/db
+
+    networks:
+      - app-network
+
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --eval
+        - "db.adminCommand('ping')"
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
